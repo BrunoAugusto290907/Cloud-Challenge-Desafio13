@@ -1,32 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moderação do Gestor - Avalie o Atendimento</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#101d39">
+  <meta name="description" content="Área de moderação de comentários do Avalie+.">
+  <title>Área do gestor | Avalie+</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Avalie o Atendimento</h1>
-    <nav>
-      <a href="index.html">Avaliar Serviço</a>
-      <a href="painel.html">Painel de Satisfação</a>
-      <a href="gestor.html" class="active">Moderação (Gestor)</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/index.html" aria-label="Avalie+ - Início">
+        <span class="brand-icon" aria-hidden="true">★</span>
+        <span>Avalie<span class="brand-plus">+</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="/index.html">Avaliar</a>
+        <a href="/painel.html">Painel de satisfação</a>
+        <a href="/gestor.html" class="active" aria-current="page">Área do gestor</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Moderação de Comentários</h2>
-      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
-        Ocultar um comentário impróprio remove o texto da lista pública, mas mantém a nota no cálculo da média do serviço.
-      </p>
+  <main class="internal-main">
+    <section class="page-banner" aria-labelledby="titulo-gestor">
+      <div class="page-banner-content">
+        <span class="eyebrow">✦ AMBIENTE DE MODERAÇÃO</span>
+        <h1 id="titulo-gestor">Área do <span>gestor.</span></h1>
+        <p>Consulte as avaliações recebidas e modere comentários públicos quando necessário.</p>
+      </div>
+      <div class="page-banner-symbol" aria-hidden="true">✦</div>
+    </section>
 
-      <div id="alert-gestor" class="alert"></div>
+    <section class="card manager-section" aria-labelledby="moderacao-titulo">
+      <div class="section-heading">
+        <span class="section-kicker">GERENCIAMENTO</span>
+        <h2 id="moderacao-titulo">Moderação de comentários</h2>
+        <p>Oculte comentários públicos impróprios sem alterar as notas utilizadas nas médias de satisfação.</p>
+      </div>
 
-      <div class="form-group">
-        <label for="filtro-gestor">Filtrar por serviço</label>
+      <div class="manager-note">
+        <span class="manager-note-icon" aria-hidden="true">🔒</span>
+        <p><strong>Acesso restrito.</strong> As avaliações privadas são visíveis apenas para quem possui o token de gestor.</p>
+      </div>
+
+      <div id="alert-gestor" class="alert" role="status" aria-live="polite"></div>
+
+      <div class="manager-filter form-group">
+        <label for="filtro-gestor">Filtrar avaliações por serviço</label>
         <select id="filtro-gestor">
           <option value="">Todos os serviços</option>
           <option value="1">Secretaria</option>
@@ -36,10 +60,19 @@
         </select>
       </div>
 
-      <div id="lista-moderacao">Carregando avaliações...</div>
+      <div id="lista-moderacao" class="moderation-list" aria-live="polite">Carregando avaliações...</div>
     </section>
+
+    <p class="page-footnote">Por segurança, não compartilhe seu token de acesso.</p>
   </main>
 
-  <script src="js/gestor.js"></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">★ Avalie+</span>
+      <span>Cloud Challenge 2026.2 · Grupo 02 · Desafio 13</span>
+    </div>
+  </footer>
+
+  <script src="/js/gestor.js"></script>
 </body>
 </html>

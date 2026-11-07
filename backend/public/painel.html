@@ -1,31 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel de Satisfação - Avalie o Atendimento</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#101d39">
+  <meta name="description" content="Acompanhe os indicadores de satisfação dos serviços no Avalie+.">
+  <title>Painel de satisfação | Avalie+</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Avalie o Atendimento</h1>
-    <nav>
-      <a href="index.html">Avaliar Serviço</a>
-      <a href="painel.html" class="active">Painel de Satisfação</a>
-      <a href="gestor.html">Moderação (Gestor)</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/index.html" aria-label="Avalie+ - Início">
+        <span class="brand-icon" aria-hidden="true">★</span>
+        <span>Avalie<span class="brand-plus">+</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="/index.html">Avaliar</a>
+        <a href="/painel.html" class="active" aria-current="page">Painel de satisfação</a>
+        <a href="/gestor.html">Área do gestor</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-      <h2>Indicadores por Serviço</h2>
-      <button id="btn-atualizar">Atualizar Painel</button>
-    </div>
+  <main class="internal-main">
+    <section class="page-banner" aria-labelledby="titulo-painel">
+      <div class="page-banner-content">
+        <span class="eyebrow">✦ DADOS QUE TRANSFORMAM</span>
+        <h1 id="titulo-painel">Painel de <span>satisfação.</span></h1>
+        <p>Acompanhe as notas, a quantidade de avaliações e a distribuição de opiniões sobre cada serviço.</p>
+      </div>
+      <div class="page-banner-symbol" aria-hidden="true">★</div>
+    </section>
 
-    <div id="alert-painel" class="alert"></div>
-    <div id="painel-container" class="grid-painel">Carregando painel...</div>
+    <section class="card dashboard-section" aria-labelledby="indicadores-titulo">
+      <div class="section-toolbar">
+        <div class="section-heading">
+          <span class="section-kicker">VISÃO GERAL</span>
+          <h2 id="indicadores-titulo">Indicadores por serviço</h2>
+          <p>As médias são exibidas quando há avaliações suficientes.</p>
+        </div>
+        <button id="btn-atualizar" type="button" class="action-button">↻ Atualizar painel</button>
+      </div>
+      <div id="alert-painel" class="alert" role="status" aria-live="polite"></div>
+      <div id="painel-container" class="grid-painel" aria-live="polite">Carregando painel...</div>
+    </section>
+
+    <p class="page-footnote">As avaliações são anônimas e ajudam a identificar oportunidades de melhoria.</p>
   </main>
 
-  <script src="js/painel.js"></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">★ Avalie+</span>
+      <span>Cloud Challenge 2026.2 · Grupo 02 · Desafio 13</span>
+    </div>
+  </footer>
+
+  <script src="/js/painel.js"></script>
 </body>
 </html>
