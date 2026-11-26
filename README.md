@@ -201,6 +201,7 @@ Para desenvolvimento com reinicialização automática, utilize `npm run dev`.
 |---|---|---|---|
 | `GET` | `/health` | Verifica a aplicação e a conexão com o banco | Público |
 | `GET` | `/api/servicos` | Lista os serviços cadastrados | Público |
+| `GET` | `/api/servicos/avaliacoes?servico_id=:id` | Lista comentários públicos em uma consulta; filtro opcional | Público |
 | `GET` | `/api/servicos/:id/avaliacoes` | Lista comentários públicos visíveis de um serviço | Público |
 | `POST` | `/api/avaliacoes` | Cadastra avaliação pública ou privada | Público |
 | `GET` | `/api/painel` | Indicadores de todos os serviços | Público |

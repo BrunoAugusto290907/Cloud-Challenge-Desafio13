@@ -233,30 +233,16 @@ async function carregarAvaliacoesPublicas() {
   listaPublica.textContent = 'Carregando avaliações públicas...';
 
   try {
-    const servicosSelecionados = filtroServico.value
-      ? servicos.filter(
-          s => String(s.id) === filtroServico.value
-        )
-      : servicos;
-
-    const resultados = await Promise.all(
-      servicosSelecionados.map(async servico => {
-        const dados = await requisicao(
-          `/api/servicos/${servico.id}/avaliacoes`
-        );
-
-        return dados.avaliacoes || [];
-      })
+    const query = filtroServico.value
+      ? `?servico_id=${encodeURIComponent(filtroServico.value)}`
+      : '';
+    const avaliacoes = await requisicao(
+      `/api/servicos/avaliacoes${query}`
     );
 
-    const avaliacoes = resultados
-      .flat()
-      .sort((a, b) => {
-        const dataA = new Date(a.criada_em).getTime();
-        const dataB = new Date(b.criada_em).getTime();
-
-        return dataB - dataA || Number(b.id) - Number(a.id);
-      });
+    if (!Array.isArray(avaliacoes)) {
+      throw new Error('Resposta inválida do servidor.');
+    }
 
     renderizarAvaliacoesPublicas(avaliacoes);
   } catch (erro) {

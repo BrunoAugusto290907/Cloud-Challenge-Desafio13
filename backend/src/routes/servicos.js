@@ -12,6 +12,38 @@ router.get('/', async (req, res) => {
   res.json(rows);
 });
 
+// Lista avaliações públicas de todos os serviços ou de um serviço específico
+router.get('/avaliacoes', async (req, res) => {
+  const { servico_id } = req.query;
+
+  if (servico_id !== undefined && !idValido(servico_id)) {
+    return res.status(400).json({
+      erro: 'Informe um servico_id válido.'
+    });
+  }
+
+  const parametros = [];
+  let filtro = '';
+
+  if (servico_id !== undefined) {
+    filtro = 'AND servico_id = $1';
+    parametros.push(Number(servico_id));
+  }
+
+  const { rows } = await db.query(
+    `SELECT id, servico_id, nota, comentario, criada_em
+     FROM avaliacoes
+     WHERE privada = FALSE
+       AND oculta = FALSE
+       AND comentario IS NOT NULL
+       ${filtro}
+     ORDER BY criada_em DESC, id DESC`,
+    parametros
+  );
+
+  res.json(rows);
+});
+
 // Lista somente comentários públicos e não ocultos
 router.get('/:id/avaliacoes', async (req, res) => {
   if (!idValido(req.params.id)) {
