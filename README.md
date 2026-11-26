@@ -12,9 +12,9 @@
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-App_Service-0078D4?logo=microsoftazure&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Publicado-16a34a)
 
-### 🌐 [Acessar o Avalie+](https://bit.ly/avalie-mais)
+### 🌐 [Acessar o Avalie+](https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/)
 
-[Site na Azure](https://avalie-atendimento-g02-awbecghng2fcgqgj.brazilsouth-01.azurewebsites.net/) · [Painel de satisfação](https://avalie-atendimento-g02-awbecghng2fcgqgj.brazilsouth-01.azurewebsites.net/painel.html) · [Repositório](https://github.com/BrunoAugusto290907/Cloud-Challenge-Desafio13)
+[Site na Azure](https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/) · [Painel de satisfação](https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/painel.html) · [Área do gestor](https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/gestor.html) · [Repositório](https://github.com/BrunoAugusto290907/Cloud-Challenge-Desafio13)
 
 </div>
 
@@ -86,10 +86,10 @@ As avaliações ajudam a identificar pontos positivos e oportunidades de melhori
 
 ```mermaid
 flowchart LR
-    U[Usuário no navegador] -->|HTTPS| A[Azure App Service]
+    U[Usuário no navegador] -->|HTTPS| A[App Service · Italy North]
     A --> N[Node.js + Express]
     N --> F[Frontend HTML / CSS / JS]
-    N -->|Conexão TLS| P[(Azure PostgreSQL)]
+    N -->|Conexão TLS| P[(PostgreSQL · Mexico Central)]
     G[Gestor autorizado] -->|Token nas rotas protegidas| N
 ```
 
@@ -108,6 +108,7 @@ Cloud-Challenge-Desafio13/
     ├── .env.example
     ├── package.json
     ├── package-lock.json
+    ├── requisicoes.http
     ├── public/
     │   ├── index.html
     │   ├── painel.html
@@ -158,13 +159,13 @@ DATABASE_SSL=true
 GESTOR_TOKEN=COLOQUE_AQUI_UM_TOKEN_FORTE_E_SECRETO
 ```
 
-Para PostgreSQL local sem TLS, ajuste `DATABASE_SSL=false` conforme a configuração do banco. Para o PostgreSQL da Azure, mantenha a conexão segura habilitada. Senhas com caracteres especiais na URL de conexão devem ser codificadas corretamente.
+Para PostgreSQL local sem TLS, ajuste `DATABASE_SSL=false` conforme a configuração do banco. Para o PostgreSQL da Azure, use `DATABASE_SSL=true`. Senhas com caracteres especiais na URL de conexão devem ser codificadas corretamente. A configuração na Azure usa o banco padrão `postgres`.
 
 **Nunca publique `.env`, senhas, tokens ou URLs de conexão com credenciais no GitHub.**
 
 ### 3. Preparar o banco
 
-Crie o banco indicado em `DATABASE_URL` e execute os scripts SQL na seguinte ordem, a partir da raiz do repositório:
+Use o banco indicado em `DATABASE_URL` e execute os scripts SQL na seguinte ordem, a partir da raiz do repositório. No servidor atual da Azure, os scripts foram aplicados ao banco `postgres`:
 
 ```bash
 psql "SUA_STRING_DE_CONEXAO" -f banco/schema.sql
@@ -173,7 +174,7 @@ psql "SUA_STRING_DE_CONEXAO" -f banco/dados-iniciais.sql
 
 Se estiver na pasta `backend`, use os caminhos `../banco/schema.sql` e `../banco/dados-iniciais.sql`.
 
-Os scripts criam a estrutura necessária e cadastram os serviços e dados iniciais. Eles **não** são executados automaticamente pelo `npm start`.
+Os scripts criam a estrutura necessária e cadastram os serviços e 30 avaliações fictícias. Eles **não** são executados automaticamente pelo `npm start`. Também é possível executá-los pela extensão PostgreSQL do VS Code, selecionando a conexão e o banco corretos.
 
 ### 4. Iniciar o servidor
 
@@ -224,43 +225,47 @@ A rota `/health` retorna `status: "ok"` e `banco: "conectado"` quando a conexão
 
 ## 🚀 Publicação na Azure
 
-A aplicação foi publicada usando **implantação manual por ZIP** no Azure App Service, com o banco de dados em **Azure Database for PostgreSQL Flexible Server**, na região **Brazil South**.
+A versão atual foi publicada por **implantação manual por ZIP**. A aplicação Node.js está no Azure App Service em **Italy North** e o banco está no Azure Database for PostgreSQL Flexible Server em **Mexico Central**.
 
 ### Configuração utilizada
 
-- **App Service:** `avalie-atendimento-g02`
-- **Runtime:** Linux / Node.js 22 LTS
-- **Banco:** PostgreSQL Flexible Server
-- **Banco de dados:** `avalie_atendimento`
-- **Variáveis de aplicação:** `DATABASE_URL`, `DATABASE_SSL`, `GESTOR_TOKEN` e `SCM_DO_BUILD_DURING_DEPLOYMENT=true`
-- **Inicialização:** `npm start`
+| Recurso | Configuração |
+|---|---|
+| Grupo de recursos | `rg-avalie-g02` |
+| App Service | `avalie-atendimento-g02-v2` |
+| Runtime | Linux / Node.js 22 LTS |
+| Plano do App Service | F1 (Free) |
+| Servidor PostgreSQL | `pg-avalie-g02-v3.postgres.database.azure.com` |
+| Banco utilizado pela aplicação | `postgres` |
+| Variáveis da aplicação | `DATABASE_URL`, `DATABASE_SSL=true`, `GESTOR_TOKEN`, `SCM_DO_BUILD_DURING_DEPLOYMENT=true` |
+| Inicialização | `npm start` |
 
-O arquivo ZIP é gerado a partir do conteúdo da pasta `backend`, mantendo `package.json` na raiz do pacote e **sem incluir `.env` ou `node_modules`**.
-
-Exemplo de criação do ZIP no Windows, com terminal Git Bash aberto na pasta `backend`:
+O arquivo ZIP é gerado a partir do conteúdo da pasta `backend`, mantendo `package.json` na raiz do pacote e **sem incluir `.env` ou `node_modules`**. Exemplo no Windows, com o Git Bash aberto na pasta `backend`:
 
 ```bash
 powershell.exe -NoProfile -Command "Compress-Archive -Path package.json,src,public -DestinationPath backend-deploy.zip -Force"
 ```
 
-Após a criação, o arquivo é enviado em **Azure App Service → Deployment Center → Manual Deployment (Push)**.
+Depois, envie `backend-deploy.zip` pelo **Azure App Service → Deployment Center → Manual Deployment (Push)**. As variáveis da aplicação ficam em **Settings → Environment variables** do App Service. Ao alterá-las, aplique as mudanças e reinicie o aplicativo para conferir a conexão.
 
-> **Atenção:** a conexão entre o App Service e o PostgreSQL depende das regras de rede do servidor. Para produção, prefira permitir apenas os endereços de saída necessários do aplicativo ou utilizar conectividade privada. Evite manter uma liberação ampla de serviços Azure como configuração permanente.
+A conexão entre o App Service e o PostgreSQL depende das regras de rede do servidor. As regiões são diferentes, então tráfego entre elas pode gerar custo. Para uma configuração duradoura, revise a liberação ampla de serviços Azure e restrinja o acesso à rede do banco.
 
 ### Endereços publicados
 
-- **Link curto:** https://bit.ly/avalie-mais
-- **Aplicação:** https://avalie-atendimento-g02-awbecghng2fcgqgj.brazilsouth-01.azurewebsites.net/
-- **Painel:** https://avalie-atendimento-g02-awbecghng2fcgqgj.brazilsouth-01.azurewebsites.net/painel.html
-- **Saúde:** https://avalie-atendimento-g02-awbecghng2fcgqgj.brazilsouth-01.azurewebsites.net/health
+- **Aplicação:** https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/
+- **Painel de satisfação:** https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/painel.html
+- **Área do gestor:** https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/gestor.html
+- **Saúde da API:** https://avalie-atendimento-g02-v2-c9hxavd2b6asftbp.italynorth-01.azurewebsites.net/health
+
+O link curto usado anteriormente deve ser atualizado para este endereço antes de voltar a ser divulgado.
 
 ## 🧪 Validação
 
 Durante a implantação, foram realizados testes manuais de acesso ao site, carregamento dos serviços e comentários, conexão com o PostgreSQL, seleção de estrelas, envio de avaliações públicas e privadas e utilização do painel do gestor.
 
-O endpoint `/health` confirmou a conexão com o banco após o ajuste das regras de rede do PostgreSQL. O sistema permaneceu acessível pela URL pública após a atualização da interface.
+Na implantação da versão v2, o endpoint `/health` retornou `status: "ok"` e `banco: "conectado"`. O painel do gestor carregou as avaliações e os comandos de moderação ficaram disponíveis. O endereço publicado acima é o que deve constar na entrega da atividade.
 
-**Antes da entrega final**, recomenda-se registrar evidências dos testes, verificar os casos de erro da API, confirmar o funcionamento em dispositivos móveis e revisar as permissões de rede e as credenciais.
+Para manutenção, verifique periodicamente o endpoint de saúde, os casos de erro da API, o funcionamento em dispositivos móveis, as permissões de rede e as credenciais.
 
 ## 🔐 Segurança e privacidade
 
@@ -270,7 +275,7 @@ O endpoint `/health` confirmou a conexão com o banco após o ajuste das regras 
 - As consultas SQL utilizam parâmetros.
 - Rotas administrativas exigem token de autorização.
 - Credenciais devem permanecer em variáveis de ambiente, fora do repositório.
-- Senhas e tokens eventualmente expostos durante o desenvolvimento devem ser substituídos antes da entrega definitiva.
+- Senhas e tokens expostos durante o desenvolvimento devem ser substituídos e atualizados nas variáveis do App Service. Nunca inclua valores reais no README ou nos exemplos HTTP.
 
 ## 🎓 Informações acadêmicas
 
@@ -283,7 +288,7 @@ O endpoint `/health` confirmou a conexão com o banco após o ajuste das regras 
 | Equipe | Grupo 02 |
 | Desafio | 13 — Avalie o Atendimento |
 | Produto | Avalie+ |
-| Situação | Aplicação implantada e funcionalidades principais testadas |
+| Situação | Versão v2 implantada com conexão ao PostgreSQL e funcionalidades principais testadas |
 
 ---
 
@@ -294,3 +299,4 @@ O endpoint `/health` confirmou a conexão com o banco após o ajuste das regras 
 Projeto acadêmico desenvolvido para o **Cloud Challenge 2026.2 — Senac**.
 
 </div>
+
