@@ -193,7 +193,7 @@ Acesse:
 | Gestor | http://localhost:3000/gestor.html |
 | Saúde da API | http://localhost:3000/health |
 
-Para desenvolvimento com reinicialização automática, utilize `npm run dev`.
+Para desenvolvimento com reinicialização automática, utilize `npm run dev`. Ao receber `SIGINT` ou `SIGTERM`, o servidor para de aceitar conexões e encerra o pool do PostgreSQL.
 
 ## 🔌 API REST
 
