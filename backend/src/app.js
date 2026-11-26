@@ -19,6 +19,18 @@ app.use('/api/painel', require('./routes/painel'));
 app.use((erro, req, res, next) => {
   console.error('Erro na API:', erro.message);
 
+  if (erro.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      erro: 'JSON inválido.'
+    });
+  }
+
+  if (erro.type === 'entity.too.large') {
+    return res.status(413).json({
+      erro: 'Corpo da requisição excede o limite permitido.'
+    });
+  }
+
   res.status(500).json({
     erro: 'Erro interno do servidor.'
   });
